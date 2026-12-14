@@ -1,0 +1,36 @@
+.access-page {display:block!important;background:var(--hero)}
+.access-header,.access-layout {width:min(100% - 40px,1050px);margin-inline:auto}
+.access-header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:clamp(20px,4vw,44px) 0;border-bottom:1px solid var(--line)}
+.access-layout {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(28px,7vw,98px);padding:clamp(38px,7vw,96px) 0 60px}
+.access-intro {min-width:0;display:grid;gap:16px}
+.access-intro h1 {font-size:clamp(2.35rem,5.6vw,4.5rem);line-height:1.12}
+.access-intro > p {max-width:27em;color:var(--muted)}
+.access-sample {display:grid;margin-top:6px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--key);border-radius:9px;background:var(--sheet);font-size:.91em}
+.access-sample > div {display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-weight:650;font-size:.93em}
+.access-sample > p {display:flex;align-items:center;gap:8px;padding-top:7px;margin-top:7px;border-top:1px solid var(--line)}
+.access-sample svg {color:var(--key)}
+.access-sample small {margin-inline-start:auto;color:var(--muted);white-space:nowrap}
+.access-panel {display:grid;gap:13px;padding:clamp(18px,4vw,32px);min-width:0}
+.access-panel .btn.primary {width:100%;margin-top:3px}
+.access-panel .access-demo {justify-content:space-between;border-color:var(--line)}
+.access-actions {display:flex;flex-wrap:wrap;gap:2px 8px}
+.access-actions .btn.back {margin:0}
+.access-address strong {display:block;overflow-wrap:anywhere}
+.access-message {font-size:.91em}
+.account-strip {display:grid;gap:8px;padding:8px 0 12px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.account-strip-top {display:flex;align-items:center;justify-content:space-between;gap:7px 14px;flex-wrap:wrap}
+.account-strip-top > div {min-width:0}
+.account-strip-top small {display:block;color:var(--muted)}
+.account-strip-top .btn {margin-inline-start:auto}
+.account-strip strong {overflow-wrap:anywhere}
+.account-notice {display:grid;gap:8px;padding:12px;background:var(--hero);border:1px solid var(--line);border-radius:8px}
+.account-notice p {margin:0}
+.account-import {margin-bottom:18px}
+@media (max-width:680px) {
+  .access-header,.access-layout {width:calc(100% - 36px)}
+  .access-layout {grid-template-columns:minmax(0,1fr);gap:22px;padding:25px 0 32px}
+  .access-sample {display:none}
+  .access-intro {gap:8px}
+  .access-intro h1 {font-size:clamp(1.8rem,8vw,2.7rem)}
+  .access-intro h1 br {display:none}
+}

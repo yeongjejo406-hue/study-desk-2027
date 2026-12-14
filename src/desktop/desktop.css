@@ -1,0 +1,159 @@
+/* 바탕화면. 색은 board.css 의 .board-app 변수(--paper, --sheet, --text, --muted, --line, --soft, --key)를 그대로 쓴다. */
+.desk {min-height:100dvh;display:flex;flex-direction:column;background:
+  radial-gradient(1200px 600px at 85% -10%, color-mix(in srgb,var(--key),transparent 86%), transparent 70%),
+  radial-gradient(900px 500px at -10% 110%, color-mix(in srgb,var(--fill),transparent 88%), transparent 70%), var(--paper)}
+.desk-surface {flex:1;padding:22px clamp(14px,3vw,40px) 90px;overflow:auto}
+.desk-summary {display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:22px}
+.desk-summary strong {font-size:1.25rem;margin-right:8px}
+.desk-summary span {padding:5px 11px;border-radius:999px;background:var(--sheet);border:1px solid var(--line);font-size:.9rem;font-variant-numeric:tabular-nums}
+.desk-label {font-size:.82rem !important;letter-spacing:.12em;color:var(--muted);margin:6px 0 8px;font-weight:700}
+.desk-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-bottom:20px;max-width:1100px}
+.desk-icon {display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:none;border:1px solid transparent;color:var(--text);cursor:pointer;text-align:center}
+.desk-icon:hover,.desk-icon:focus-visible {background:color-mix(in srgb,var(--sheet),transparent 20%);border-color:var(--line)}
+.desk-glyph {position:relative;width:62px;height:56px;border-radius:14px;display:grid;place-items:center}
+.desk-glyph.fold {background:hsl(var(--hue) 70% 92%);color:hsl(var(--hue) 55% 38%)}
+.board-app[data-theme="dark"] .desk-glyph.fold {background:hsl(var(--hue) 35% 24%);color:hsl(var(--hue) 70% 80%)}
+.desk-glyph.fold em {position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:.68rem;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--sheet);border:1px solid var(--line);color:var(--muted)}
+.desk-glyph.app {background:var(--sheet);border:1px solid var(--line);color:var(--key)}
+.desk-name {font-weight:650;font-size:.92rem;line-height:1.25}
+.desk-icon small {color:var(--muted);font-size:.75rem;min-height:1em}
+
+.taskbar {position:fixed;inset:auto 0 0 0;z-index:5000;display:flex;align-items:center;gap:8px;height:56px;padding:0 10px;background:color-mix(in srgb,var(--sheet),transparent 8%);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.task-start {display:flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--text);font-weight:700}
+.task-wins {flex:1;display:flex;gap:6px;overflow-x:auto;min-width:0}
+.task-wins button {flex:none;max-width:190px;height:38px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.88rem}
+.task-wins button.on {background:var(--soft);border-color:var(--key)}
+.task-clock {font-variant-numeric:tabular-nums;font-weight:650;padding:0 6px}
+.taskbar .btn {min-height:40px}
+
+.win {position:fixed;display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(15,25,45,.22);overflow:hidden}
+.win.active {border-color:color-mix(in srgb,var(--key),var(--line) 55%)}
+.win.full {inset:0 0 56px 0;border-radius:0;border:0;box-shadow:none}
+.win-bar {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 16px;border-bottom:1px solid var(--line);background:var(--hero);cursor:grab;user-select:none;touch-action:none}
+.win.full .win-bar {cursor:default}
+.win-bar strong {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.win-btns {display:flex;gap:2px}
+.win-btns button {width:36px;height:34px;display:grid;place-items:center;border-radius:8px;border:0;background:none;color:var(--muted)}
+.win-btns button:hover {background:var(--soft);color:var(--text)}
+.win-btns button.close:hover {background:#d9443a;color:#fff}
+.win-body {flex:1;overflow:auto;min-height:0}
+.win-grip {position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--line) 50%)}
+
+.pad {padding:18px 20px}
+.empty {max-width:520px}
+.empty h3 {margin-bottom:6px}
+.small {font-size:.85rem}
+.inline {display:flex;align-items:center;gap:8px}
+.inline.wrap {flex-wrap:wrap}
+.text-link {background:none;border:0;padding:0;color:var(--key);text-decoration:underline;text-underline-offset:3px;text-align:left;cursor:pointer}
+.board-app .notice.ok {background:var(--soft)}
+
+.folder {display:grid;grid-template-columns:minmax(170px,230px) 1fr;height:100%}
+.folder-side {border-right:1px solid var(--line);padding:10px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.folder-side small {display:block;margin:10px 6px 4px;font-size:.75rem;letter-spacing:.04em}
+.folder-side button {display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:8px 10px;border-radius:8px;border:0;background:none;color:var(--text);font-size:.92rem}
+.folder-side button em {font-style:normal;color:var(--muted);font-size:.8rem}
+.folder-side button:hover {background:var(--soft)}
+.folder-side button.on {background:var(--soft);box-shadow:inset 3px 0 0 var(--key);font-weight:700}
+.folder-main {overflow:auto;padding:0 22px 30px}
+.quiz-bar {position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 0;background:var(--sheet);border-bottom:1px solid var(--line);margin-bottom:14px}
+.quiz-bar > span {flex:1 1 100%;font-size:.9rem;color:var(--muted)}
+.quiz-bar > span b {color:var(--text)}
+.quiz-bar .count {display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
+.board-app .quiz-bar .count select {width:auto;min-height:38px}
+.overview {display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.unit-card {display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--text)}
+.unit-card:hover {border-color:var(--key)}
+.note {padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:14px;scroll-margin-top:84px}
+.note.focus {background:color-mix(in srgb,var(--soft),transparent 40%);border-radius:10px;padding-inline:12px}
+.note h3 {font-size:1.15rem;margin-bottom:6px}
+.note-body,.qprompt,.explain {line-height:1.75}
+.note-body :is(p,ul,ol,table,blockquote,pre) {margin:.5em 0}
+.note-body :is(ul,ol) {padding-left:1.3em}
+.note-body ul {list-style:disc}
+.note-body ol {list-style:decimal}
+.note-body table {border-collapse:collapse;display:block;overflow-x:auto}
+.note-body :is(th,td) {border:1px solid var(--line);padding:5px 9px}
+.note-body blockquote {border-left:3px solid var(--fill);padding-left:12px;color:var(--muted)}
+.note-body code {font-family:var(--font-mono);font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:5px}
+.note-body strong {font-weight:750}
+.katex-display {overflow-x:auto;overflow-y:hidden;padding:4px 0}
+
+.quiz {max-width:760px;margin:0 auto}
+.quiz-progress {display:flex;align-items:center;gap:10px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.quiz-progress progress {flex:1;height:6px;accent-color:var(--key)}
+.qcard {display:flex;flex-direction:column;gap:14px}
+.qprompt {font-size:1.12rem;font-weight:600}
+.choices {display:grid;gap:8px}
+.choice {text-align:left;padding:12px 14px;border-radius:11px;border:1px solid var(--field-line);background:var(--sheet);color:var(--text);min-height:48px}
+.choice:not(:disabled):hover {background:var(--soft)}
+.choice.right {border-color:#1f7a4d;background:color-mix(in srgb,#1f7a4d,transparent 85%)}
+.choice.wrong {border-color:var(--danger);background:color-mix(in srgb,var(--danger),transparent 85%)}
+.answer-form input {flex:1}
+.order-picked {min-height:44px;padding:8px 8px 8px 30px;border:1px dashed var(--field-line);border-radius:10px;list-style:decimal}
+.order {display:flex;flex-direction:column;gap:10px}
+.feedback {padding:14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.feedback.ok {border-color:#1f7a4d}
+.feedback.bad {border-color:var(--danger)}
+.feedback.ok > b {color:#1f7a4d}
+.feedback.bad > b {color:var(--danger)}
+.board-app[data-theme="dark"] .feedback.ok > b {color:#7fd6a6}
+.quiz-done h3 {font-size:1.6rem;margin-bottom:10px}
+.result-list {display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.result-list li {display:flex;gap:8px;align-items:flex-start}
+.result-list li.ok svg {color:#1f7a4d}
+.result-list li.bad svg {color:var(--danger)}
+
+.wrong-table {width:100%;border-collapse:collapse;margin-top:14px;font-size:.9rem}
+.wrong-table :is(th,td) {padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.wrong-table th {color:var(--muted);font-weight:600;white-space:nowrap}
+.wrong-table td:nth-child(n+3) {font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.timer-face {display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0 20px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.clock-big {font-size:clamp(2.4rem,9vw,3.6rem);font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.board-app .timer-face select {width:auto}
+.timer h4,.dday h4,.settings h4 {margin:14px 0 8px;font-size:1rem}
+.bars.days {display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:150px;align-items:end}
+.bars.days div {display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.bars.days span {width:70%;min-height:2px;border-radius:5px 5px 0 0;background:var(--fill)}
+.bars.days small {font-size:.72rem;color:var(--muted)}
+.bars.days em {font-style:normal;font-size:.72rem;font-variant-numeric:tabular-nums}
+.hbars li {display:grid;grid-template-columns:96px 1fr 60px;align-items:center;gap:8px;margin:5px 0;font-size:.9rem}
+.hbars i {height:10px;border-radius:5px;background:var(--key)}
+.hbars b {text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+
+.dday-big {display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.dday-big > div {display:flex;flex-direction:column;gap:3px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.dday-big b {font-size:2.2rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.board-app .dday-big input {min-height:36px;margin-top:4px}
+.due-list li {display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.due-list b {white-space:nowrap;font-variant-numeric:tabular-nums}
+.due-list b.soon {color:#b26a00}
+.due-list b.late {color:var(--danger)}
+
+.tool-list li a {display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;color:var(--text)}
+.tool-list li a:hover {border-color:var(--key)}
+.tool-list li a small {grid-column:1}
+.tool-list li a svg {grid-row:1 / span 2;grid-column:2;align-self:center;color:var(--muted)}
+.settings section {padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:6px;display:flex;flex-direction:column;gap:8px}
+.file-btn {position:relative;cursor:pointer}
+.file-btn input {position:absolute;inset:0;opacity:0;cursor:pointer}
+.pack-list li {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pack-list li span {display:flex;flex-direction:column}
+
+@media (max-width:767px) {
+  .desk-grid {grid-template-columns:repeat(4,1fr)}
+  .desk-glyph {width:54px;height:50px}
+  .task-start span,.taskbar .btn.soft {display:none}
+  .folder {grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .folder-side {flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+  .folder-side > div {display:flex;gap:4px;align-items:center}
+  .folder-side small {display:none}
+  .folder-side button {width:auto;white-space:nowrap}
+  .folder-main {padding:0 14px 24px}
+  .pad {padding:14px}
+  .wrong-table th:nth-child(n+5),.wrong-table td:nth-child(n+5) {display:none}
+}
+@media (max-width:420px) { .desk-grid {grid-template-columns:repeat(3,1fr)} }
+.note-body .katex-display {margin:.35em 0}
+.note-body p:has(> .katex-display) br {display:none}
