@@ -31,6 +31,7 @@ export function SignIn({ client }: { client: AccountClient }) {
 function PasswordSignIn({ client, onCode }: { client: AccountClient; onCode: () => void }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   async function submit(e: FormEvent) {
@@ -46,8 +47,9 @@ function PasswordSignIn({ client, onCode }: { client: AccountClient; onCode: () 
   return <AccountFrame><h2 id="access-title">로그인</h2>
     <p className="muted">한 번 로그인하면 이 기기에서는 계속 유지돼요. 휴대폰·태블릿·노트북에서 같은 계정으로 로그인하면 기록이 이어져요.</p>
     <form onSubmit={submit}>
-      <label htmlFor="pw-email">이메일<input id="pw-email" type="email" autoComplete="email" required value={email} onChange={e => { setEmail(e.target.value); setError(''); }}/></label>
-      <label htmlFor="pw-pass">비밀번호<input id="pw-pass" type="password" autoComplete="current-password" required value={password} onChange={e => { setPassword(e.target.value); setError(''); }}/></label>
+      <label htmlFor="pw-email">이메일<input id="pw-email" type="email" autoComplete="email" autoCapitalize="none" required value={email} onChange={e => { setEmail(e.target.value); setError(''); }}/></label>
+      <label htmlFor="pw-pass">비밀번호<input id="pw-pass" type={show ? 'text' : 'password'} autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={password} onChange={e => { setPassword(e.target.value); setError(''); }}/></label>
+      <label className="inline small"><input type="checkbox" checked={show} onChange={e => setShow(e.target.checked)}/> 비밀번호 보기</label>
       <button className="btn primary" type="submit" disabled={busy}>{busy ? '확인하는 중…' : '로그인'}</button>
     </form>
     {error && <p className="review-error" role="alert">{error}</p>}
