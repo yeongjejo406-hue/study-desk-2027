@@ -1,12 +1,16 @@
 import { Download, Trash2, Upload } from 'lucide-react';
 import { useState, type ChangeEvent } from 'react';
-import { useStudy, study } from '../../study/store';
+import { useStudy, study, syncNow } from '../../study/store';
+import { useAccount } from '../../account/useAccount';
+import { useNavigate } from 'react-router';
 import { folderName } from '../subjects';
 
 type Msg = { ok: boolean; text: string; errors?: string[] };
 
 export function SettingsApp() {
   const s = useStudy();
+  const acct = useAccount();
+  const navigate = useNavigate();
   const [paste, setPaste] = useState('');
   const [msg, setMsg] = useState<Msg | null>(null);
 
@@ -34,12 +38,23 @@ export function SettingsApp() {
   }
   async function restore(e: ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]; e.target.value = '';
-    if (!f || !window.confirm('지금 기기의 공부 기록을 백업 파일 내용으로 바꿀까요?')) return;
+    if (!f || !window.confirm('백업 파일의 기록을 지금 기기 기록과 합칠까요? 지워지는 기록은 없어요.')) return;
     const err = study.importAll(await f.text());
-    setMsg(err ? { ok: false, text: err } : { ok: true, text: '백업을 복원했어요.' });
+    setMsg(err ? { ok: false, text: err } : { ok: true, text: '백업을 합쳤어요.' });
   }
 
   return <div className="pad settings">
+    <section><h4>계정·동기화</h4>
+      {acct.status === 'ready' ? acct.session ? <>
+        <p className="small">{acct.session.user.email} 로그인됨 · {s.sync === 'synced' ? `마지막 동기화 ${new Date(s.syncedAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : s.sync === 'syncing' ? '동기화 중…' : s.sync === 'offline' ? '오프라인이에요. 연결되면 자동으로 맞춰요.' : s.sync === 'error' ? '동기화하지 못했어요. 다시 시도해 주세요.' : ''}</p>
+        <p className="muted small">자료 팩·퀴즈 진도·오답·타이머·과제 보드가 같은 계정으로 로그인한 휴대폰·태블릿·노트북에 이어져요.</p>
+        <div className="inline wrap"><button type="button" className="btn soft" onClick={() => void syncNow()}>지금 동기화</button>
+          <button type="button" className="btn soft" onClick={() => void acct.client.auth.signOut({ scope: 'local' })}>이 기기에서 로그아웃</button></div>
+      </> : <>
+        <p className="muted small">로그인하지 않으면 이 기기에만 저장돼요.</p>
+        <button type="button" className="btn primary" onClick={() => navigate('/login')}>로그인</button>
+      </> : <p className="muted small">{acct.status === 'loading' ? '확인 중…' : '계정 동기화가 아직 연결되지 않았어요. 지금은 이 기기에만 저장돼요.'}</p>}
+    </section>
     <section><h4>자료 팩 가져오기</h4>
       <p className="muted small">Claude가 만들어 준 .json 팩 파일을 고르거나 내용을 붙여 넣으세요. 같은 팩을 다시 가져오면 내용만 바뀌고 풀이 기록은 남아요.</p>
       <div className="inline wrap"><label className="btn primary file-btn"><Upload size={16}/> 파일 고르기<input type="file" accept=".json,application/json" multiple onChange={onFiles}/></label>

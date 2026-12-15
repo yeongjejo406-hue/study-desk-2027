@@ -11,7 +11,7 @@ export function AccountFrame({ children }: { children: ReactNode }) {
     <a className="skip-link" href="#access-main">본문으로 건너뛰기</a>
     <header className="access-header"><Link className="brand" to="/"><span><SquareStack size={22} aria-hidden="true"/></span><div><strong translate="no">{content.title}</strong><small>개인 작업판</small></div></Link><InstallButton/></header>
     <main id="access-main" className="access-layout">
-      <div className="access-intro"><h1>오늘 할 일을<br/> 내 작업판에.</h1><p>숙제, 프로젝트, 마감일을 한곳에 모으고 휴대폰과 컴퓨터에서 이어서 확인해요.</p>
+      <div className="access-intro"><h1>공부 데스크</h1><p>과목 자료·퀴즈 기록·과제 보드를 휴대폰, 태블릿, 노트북에서 이어서 써요.</p>
         <div className="access-sample" aria-hidden="true"><div><span>내 작업판 미리보기</span><span>예시</span></div>
           <p><Check size={17}/> 수학 연습문제 풀기</p><p><CalendarDays size={17}/> 과학 탐구 초안 제출 <small>내일 마감</small></p><p><Clock3 size={17}/> 지금 30분 쓸 수 있어요</p>
         </div>
@@ -22,6 +22,40 @@ export function AccountFrame({ children }: { children: ReactNode }) {
 }
 
 export function SignIn({ client }: { client: AccountClient }) {
+  const [useCode, setUseCode] = useState(false);
+  if (!useCode) return <PasswordSignIn client={client} onCode={() => setUseCode(true)}/>;
+  return <CodeSignIn client={client}/>;
+}
+
+// 혼자 쓰는 앱: Supabase 대시보드에서 만든 계정(이메일+비밀번호)으로 로그인한다. 메일 설정이 필요 없다.
+function PasswordSignIn({ client, onCode }: { client: AccountClient; onCode: () => void }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true); setError('');
+    try {
+      const { error } = await client.auth.signInWithPassword({ email: email.trim(), password });
+      if (error) setError(error.status === 429 ? '시도가 많아요. 잠시 뒤 다시 해 주세요.' : '이메일이나 비밀번호가 맞지 않아요.');
+    } catch { setError('연결을 확인하고 다시 시도해 주세요.'); }
+    finally { setBusy(false); }
+  }
+  return <AccountFrame><h2 id="access-title">로그인</h2>
+    <p className="muted">한 번 로그인하면 이 기기에서는 계속 유지돼요. 휴대폰·태블릿·노트북에서 같은 계정으로 로그인하면 기록이 이어져요.</p>
+    <form onSubmit={submit}>
+      <label htmlFor="pw-email">이메일<input id="pw-email" type="email" autoComplete="email" required value={email} onChange={e => { setEmail(e.target.value); setError(''); }}/></label>
+      <label htmlFor="pw-pass">비밀번호<input id="pw-pass" type="password" autoComplete="current-password" required value={password} onChange={e => { setPassword(e.target.value); setError(''); }}/></label>
+      <button className="btn primary" type="submit" disabled={busy}>{busy ? '확인하는 중…' : '로그인'}</button>
+    </form>
+    {error && <p className="review-error" role="alert">{error}</p>}
+    <button type="button" className="btn back" onClick={onCode}>이메일 코드로 로그인</button>
+  </AccountFrame>;
+}
+
+function CodeSignIn({ client }: { client: AccountClient }) {
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState('');
   const [code, setCode] = useState('');
@@ -92,6 +126,5 @@ export function SignIn({ client }: { client: AccountClient }) {
     </>}
     {error && <p className="review-error" role="alert">{error}</p>}
     <p className={message ? 'muted access-message' : 'sr-only'} role="status">{message}</p>
-    <Link className="btn soft access-demo" to="/board?demo=1">가상 작업판 둘러보기 <ArrowRight size={17} aria-hidden="true"/></Link>
   </AccountFrame>;
 }

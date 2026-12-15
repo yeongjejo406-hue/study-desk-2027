@@ -66,7 +66,8 @@ export default function Shell() {
   }, [retry]);
 
   if (auth.status === 'ready' && auth.session) {
-    if (loc.pathname === '/login' || requested) return <Navigate to="/board" replace/>;
+    if (loc.pathname === '/login') return <Navigate to="/" replace/>;
+    if (requested) return <Navigate to="/board" replace/>;
     return <AccountWorkspace key={auth.session.user.id} client={auth.client} user={auth.session.user} legacy={legacy.board}/>;
   }
   const trialMode = loc.pathname === '/login' ? null : requested ?? trial;
@@ -115,6 +116,11 @@ function AccountWorkspace({ client, user, legacy }: { client: AccountClient; use
   const state = useSyncExternalStore(sync.subscribe, sync.get);
   const [claimed, setClaimed] = useState(() => { try { return localStorage.getItem(legacyClaimed) === '1'; } catch { return false; } });
   const [leaving, setLeaving] = useState(false);
+  // 계정에 작업판이 아직 없으면(첫 로그인) 이 기기의 작업판, 없으면 DP 2년차 기본 작업판으로 시작한다.
+  useEffect(() => {
+    if (state.status !== 'saved' || state.board) return;
+    sync.replace(withDeviceTheme(loadBoard().board ?? presetBoard()), () => { try { localStorage.setItem(legacyClaimed, '1'); } catch { /* 원본은 그대로 */ } setClaimed(true); });
+  }, [state.status, state.board, sync]);
   const [logoutError, setLogoutError] = useState('');
 
   useEffect(() => {

@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 import { InstallButton } from '../install/InstallApp';
 import { useStudy, study } from '../study/store';
 import { content } from '../content';
+import { useAccount } from '../account/useAccount';
 import { folders, folderName, ksatDate } from './subjects';
 import { Window } from './Window';
 import { FolderApp } from './apps/FolderApp';
@@ -44,6 +45,7 @@ function titleOf(spec: AppSpec) {
 const sameWindow = (a: AppSpec, b: AppSpec) => a.app === b.app && a.app !== 'quiz' && (a.app !== 'folder' || a.subject === (b as { subject: string }).subject);
 
 let nextId = 1;
+const syncLabel = { off: '동기화 꺼짐', syncing: '동기화 중…', synced: '동기화됨', offline: '오프라인 · 연결되면 동기화', error: '동기화 실패 · 눌러서 확인' } as const;
 export default function Desktop() {
   const navigate = useNavigate();
   const narrow = useSyncExternalStore(sub(narrowQuery), () => narrowQuery.matches);
@@ -53,6 +55,7 @@ export default function Desktop() {
   const [wins, setWins] = useState<Win[]>([]);
   const [now, setNow] = useState(() => new Date());
   const s = useStudy();
+  const acct = useAccount();
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 20_000); return () => clearInterval(t); }, []);
   useEffect(() => { document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#131a28' : '#ffffff'); }, [dark]);
 
@@ -101,6 +104,9 @@ export default function Desktop() {
           <span>IB 시험 D-{daysUntil(s.settings.ibExam, today)}</span>
           <span>복습할 문제 {dueCount}개</span>
           <span>오늘 공부 {todayMin}분</span>
+          {acct.status === 'ready' && (acct.session
+            ? <button type="button" className={`sync-chip ${s.sync}`} onClick={() => open({ app: 'settings' })} title={acct.session.user.email ?? ''}>{syncLabel[s.sync]}</button>
+            : <button type="button" className="sync-chip off" onClick={() => navigate('/login')}>로그인하면 기기 간 동기화</button>)}
         </section>
         <h2 className="desk-label">과목</h2>
         <div className="desk-grid">
