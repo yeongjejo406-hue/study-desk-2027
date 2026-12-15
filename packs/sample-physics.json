@@ -1,0 +1,41 @@
+{
+  "format": "studypack",
+  "version": 1,
+  "id": "sample-physics-a1",
+  "subject": "physics",
+  "title": "예시 팩 · A.1 운동학",
+  "units": [
+    { "id": "a1-basic", "title": "A.1 기본 개념" },
+    { "id": "a1-suvat", "title": "A.1 등가속도 운동" }
+  ],
+  "notes": [
+    {
+      "id": "n-disp",
+      "unit": "a1-basic",
+      "title": "변위·속도·가속도",
+      "body": "- **변위**(displacement) $s$: 처음 위치에서 나중 위치로 향하는 벡터. 이동 거리(스칼라)와 구분한다.\n- **속도**(velocity): 변위의 시간 변화율 $v = \\dfrac{ds}{dt}$\n- **가속도**(acceleration): 속도의 시간 변화율 $a = \\dfrac{dv}{dt}$\n\n> 이 팩은 앱 동작을 확인하기 위한 예시예요. 실제 공부용 팩은 본인 자료로 만들어요."
+    },
+    {
+      "id": "n-graph",
+      "unit": "a1-basic",
+      "title": "그래프 해석",
+      "body": "| 그래프 | 기울기 | 아래 넓이 |\n|---|---|---|\n| $s$–$t$ | 속도 | — |\n| $v$–$t$ | 가속도 | 변위 |\n| $a$–$t$ | — | 속도 변화량 |"
+    },
+    {
+      "id": "n-suvat",
+      "unit": "a1-suvat",
+      "title": "등가속도 운동 식 (SUVAT)",
+      "body": "가속도가 일정할 때만 성립한다.\n\n$$v = u + at$$\n$$s = ut + \\tfrac12 at^2$$\n$$v^2 = u^2 + 2as$$\n$$s = \\tfrac{(u+v)}{2}t$$\n\n유도 순서: 1. $a$가 일정하므로 $v$–$t$ 그래프는 직선이고 기울기가 $a$ → 첫 식. 2. 그래프 아래 사다리꼴 넓이가 변위 → 넷째 식. 3. 두 식에서 $t$를 소거 → 셋째 식."
+    }
+  ],
+  "questions": [
+    { "id": "q-v-def", "unit": "a1-basic", "type": "short", "prompt": "변위의 시간 미분으로 정의되는 물리량은?", "answer": ["속도", "velocity"], "source": "n-disp" },
+    { "id": "q-vec", "unit": "a1-basic", "type": "mcq", "prompt": "다음 중 벡터량은?", "choices": ["변위", "이동 거리", "속력", "시간"], "answer": "변위", "explain": "변위는 방향이 있는 양이고, 이동 거리와 속력은 크기만 있다.", "source": "n-disp" },
+    { "id": "q-area", "unit": "a1-basic", "type": "mcq", "prompt": "$v$–$t$ 그래프 아래 넓이가 나타내는 것은?", "choices": ["변위", "가속도", "속도 변화량", "힘"], "answer": "변위", "source": "n-graph" },
+    { "id": "q-slope-card", "unit": "a1-basic", "type": "card", "prompt": "$s$–$t$ 그래프의 기울기", "answer": "속도", "source": "n-graph" },
+    { "id": "q-suvat-cloze", "unit": "a1-suvat", "type": "cloze", "prompt": "$v^2 = u^2 + \\_\\_\\_\\_$ (빈칸을 식으로)", "answer": ["2as", "2*a*s", "2sa"], "source": "n-suvat" },
+    { "id": "q-suvat-calc", "unit": "a1-suvat", "type": "short", "prompt": "정지 상태에서 $2\\,\\text{m s}^{-2}$로 등가속도 운동하는 물체가 $3\\,\\text{s}$ 동안 이동한 거리(m)는?", "answer": ["9", "9m", "9 m"], "explain": "$s = ut + \\tfrac12at^2 = 0 + \\tfrac12(2)(3)^2 = 9\\,\\text{m}$", "source": "n-suvat" },
+    { "id": "q-derive-order", "unit": "a1-suvat", "type": "order", "prompt": "등가속도 식 유도 순서대로 놓으세요.", "answer": ["$v = u + at$ (기울기)", "$s = \\tfrac{(u+v)}{2}t$ (넓이)", "$v^2 = u^2 + 2as$ ($t$ 소거)"], "source": "n-suvat" },
+    { "id": "q-cond-essay", "unit": "a1-suvat", "type": "essay", "prompt": "SUVAT 식을 쓸 수 없는 상황 하나를 들고 이유를 설명하세요.", "answer": "가속도가 시간에 따라 변하는 경우(예: 공기 저항을 받으며 떨어지는 물체). SUVAT 식은 가속도가 일정하다는 가정에서 유도되었기 때문이다.", "source": "n-suvat" }
+  ]
+}
